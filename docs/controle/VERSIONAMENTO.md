@@ -1,5 +1,10 @@
 # Controle de versões — Panini-Cards-Check
 
+## 1.6.1 documental — dependências do build (01/12/2026)
+
+- Atualiza as versões resolvidas no `package-lock.json`, incluindo Vite 7.3.8 e PostCSS 8.5.34. As faixas de versão do `package.json` e a versão do formato de exportação continuam as mesmas.
+- Na revisão de 01/12/2026, o `npm audit` passou de oito dependências com alertas para zero. A instalação limpa (`npm ci`), a auditoria (`npm audit --audit-level=low`) e o `npm run check` passaram. O último comando verificou os tipos, rodou 13 testes e gerou o build de produção.
+
 ID: **PAN-DOC** · versão **1.1.0 proposta** · 11/11/2026 · código analisado `99e3b3c60af763b54020fc2e994adf97eb2030dd`.
 
 | Artefato | Versão | Escopo |
