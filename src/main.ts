@@ -815,9 +815,9 @@ const init = async () => {
       const imported = parseCollectionImport(await file.text(), allowedStickerIds);
 
       if (importMode === "replace") {
+        writeCollection(imported);
         for (const key of Object.keys(collection)) delete collection[key];
         Object.assign(collection, imported);
-        writeCollection(collection);
         render(data, collection, cardImages);
         return;
       }

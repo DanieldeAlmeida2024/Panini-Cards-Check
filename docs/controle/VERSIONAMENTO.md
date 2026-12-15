@@ -1,5 +1,10 @@
 # Controle de versões — Panini-Cards-Check
 
+## 1.6.2 documental — falha de armazenamento durante importação (15/12/2026)
+
+- A substituição só atualiza a coleção em memória após a gravação bem-sucedida em `localStorage`.
+- O cenário Chromium PAN-18 simula falta de espaço durante a importação e confirma que o backup exportado e a coleção gravada conservam os dados anteriores.
+
 ## 1.6.1 documental — dependências do build (01/12/2026)
 
 - Atualiza as versões resolvidas no `package-lock.json`, incluindo Vite 7.3.8 e PostCSS 8.5.34. As faixas de versão do `package.json` e a versão do formato de exportação continuam as mesmas.

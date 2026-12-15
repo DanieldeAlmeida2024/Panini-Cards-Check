@@ -155,6 +155,43 @@ test("PAN-16: arquivo de outro app não pode apagar progresso salvo", async (t) 
   assert.equal(persistedState[id], 1);
 });
 
+test("PAN-18: falha ao gravar importação preserva a coleção exportada e salva", async (t) => {
+  const page = await pageFixture(t);
+  const { card, id } = await firstSticker(page);
+  assert.ok(id);
+  await card.locator(".sticker-code").click();
+  await persisted(page, id, 1);
+
+  await page.evaluate((key) => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (target, value) {
+      if (target === key) throw new DOMException("Armazenamento cheio", "QuotaExceededError");
+      return setItem.call(this, target, value);
+    };
+  }, STORAGE_KEY);
+
+  const chooserPromise = page.waitForEvent("filechooser");
+  await page.locator("#replaceAlbum").click();
+  const chooser = await chooserPromise;
+  const dialogPromise = page.waitForEvent("dialog");
+  const selection = chooser.setFiles({
+    name: "backup-valido.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ [id]: 4 })),
+  });
+  const dialog = await dialogPromise;
+  await dialog.accept();
+  await selection;
+  assert.match(dialog.message(), /Armazenamento cheio/);
+  await persisted(page, id, 1);
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#exportAlbum").click();
+  const download = await downloadPromise;
+  const payload = JSON.parse(await readFile(await download.path(), "utf8"));
+  assert.equal(payload.collection[id], 1);
+});
+
 test("PAN-16: importação muito grande é recusada sem remover os dados", async (t) => {
   const page = await pageFixture(t);
   const { card, id } = await firstSticker(page);
