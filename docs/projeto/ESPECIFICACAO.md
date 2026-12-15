@@ -87,4 +87,6 @@ A importação aceita dois formatos: mapa legado `{"10":2}` (IDs numéricos do c
 
 Um arquivo malformado, de outro aplicativo, sem figurinhas reconhecidas ou com mais de **512 KiB** é recusado sem alterar o progresso em `localStorage`. Para importar deliberadamente uma coleção vazia, é necessário usar o backup identificado e versionado com `collection: {}`.
 
+Na substituição, a coleção importada é gravada no `localStorage` antes de atualizar a coleção em memória. Se a gravação lançar uma exceção, a interface avisa sobre a falha e a coleção anterior continua disponível na tela, no armazenamento e na exportação.
+
 O diálogo apresenta o motivo da rejeição ao usuário. As regras de IDs e quantidades permanecem em `normalizeCollection` e os testes não dependem de serviço externo.

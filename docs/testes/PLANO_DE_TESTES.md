@@ -129,5 +129,6 @@ O SHA do commit documental posterior deve voltar a passar no CI antes do merge.
 | Arquivo acima de 512 KiB | Recusa antes da leitura |
 | Backup identificado com coleção vazia | Permite zerar intencionalmente |
 | E2E Chromium | Simula importações inválidas e verifica progressos anteriores |
+| PAN-18 · E2E Chromium | Faz `localStorage.setItem` falhar durante uma importação válida. Confere o aviso e os dados anteriores no armazenamento e no arquivo exportado. |
 
 **Execução:** `npm run test:unit`, `npm run build` e workflow `browser-smoke.yml` com Playwright.

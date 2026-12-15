@@ -41,6 +41,8 @@ Os workflows do GitHub Actions incluem:
 
 Os dados da coleção persistem no navegador e não são sincronizados entre dispositivos. O uso offline depende dos recursos previamente armazenados; imagens externas não têm garantia de disponibilidade sem conexão.
 
+Se o navegador recusar a gravação durante a importação de um backup, o aplicativo mostra um aviso e mantém a coleção anterior, inclusive para exportação.
+
 Em uma falha de rede ou HTTP 5xx, o service worker pode reutilizar a página e os dados já armazenados. Respostas como HTTP 404 continuam sendo exibidas como erro da origem.
 
 ## Publicação e conteúdo
